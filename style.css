@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI';
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.pricing-container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1100px;
+}
+
+.pricing-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 32px 28px;
+    width: 320px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.pricing-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.pricing-card:nth-child(2) {
+    animation-delay: 0.25s;
+    border: 2px solid #38bdf8;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+.pricing-card:nth-child(3) {
+    imation-delay: 0.4s;
+}
+
+.pricing-card:nth-child(2)::before {
+    content: "Phổ biến nhất";
+    position: absolute;
+    top: -14px;
+    right: 24px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px -10px rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.plan-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.plan-price {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+.plan-price span {
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.plan-features li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 14px;
+    color: #cbd5e1;
+}
+
+.plan-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0c9fde;
+    font-weight: bold;
+}
+
+.plan-features li:nth-child(even) {
+  color: #f8fafc;
+}
+
+.btn-select {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background-color: #334155;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-select::after {
+  content: " →";
+  opacity: 0;
+  display: inline-block;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.btn-select:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+}
+
+.btn-select:hover::after {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
